@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "WeatherGPT"
+description = "A mobile-friendly Indian weather intelligence app with sourced current conditions and forecasts, conversational weather guidance, climate history, alerts, maps, agriculture advisories, and regional-language voice access."
+version = "1.0.0"
+id = "artifacts/weathergpt"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18483
+
+[services.development]
+run = "pnpm --filter @workspace/weathergpt run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/weathergpt", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/weathergpt/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18483"
+BASE_PATH = "/"

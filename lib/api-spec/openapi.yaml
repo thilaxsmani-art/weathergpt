@@ -3,13 +3,25 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: WeatherGPT weather intelligence and conversational advisory API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: weather
+    description: Current conditions and forecasts from weather providers
+  - name: locations
+    description: Geocoding and location discovery
+  - name: climate
+    description: Historical weather analysis
+  - name: alerts
+    description: Official warning verification status
+  - name: assistant
+    description: Weather-grounded conversational guidance
+  - name: system
+    description: Provider status
 paths:
   /healthz:
     get:
@@ -24,7 +36,177 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /weather/current:
+    get:
+      operationId: getCurrentWeather
+      tags: [weather]
+      summary: Get current weather for coordinates
+      parameters:
+        - $ref: "#/components/parameters/Latitude"
+        - $ref: "#/components/parameters/Longitude"
+        - name: location
+          in: query
+          required: false
+          schema: { type: string }
+      responses:
+        "200":
+          description: Current conditions and provenance
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrentWeather"
+        "502":
+          $ref: "#/components/responses/ProviderUnavailable"
+  /weather/forecast:
+    get:
+      operationId: getWeatherForecast
+      tags: [weather]
+      summary: Get daily and hourly forecasts for coordinates
+      parameters:
+        - $ref: "#/components/parameters/Latitude"
+        - $ref: "#/components/parameters/Longitude"
+        - name: days
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1, maximum: 7, default: 7 }
+      responses:
+        "200":
+          description: Forecast data and provenance
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeatherForecast"
+        "502":
+          $ref: "#/components/responses/ProviderUnavailable"
+  /location/search:
+    get:
+      operationId: searchLocations
+      tags: [locations]
+      summary: Search for a city or place
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema: { type: string, minLength: 2, maxLength: 100 }
+      responses:
+        "200":
+          description: Matching place names and coordinates
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Location" }
+  /climate/history:
+    get:
+      operationId: getClimateHistory
+      tags: [climate]
+      summary: Get historical daily weather for climate analysis
+      parameters:
+        - $ref: "#/components/parameters/Latitude"
+        - $ref: "#/components/parameters/Longitude"
+        - name: start_date
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: end_date
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        "200":
+          description: Historical daily weather and source
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClimateHistory"
+        "502":
+          $ref: "#/components/responses/ProviderUnavailable"
+  /alerts/active:
+    get:
+      operationId: getActiveAlerts
+      tags: [alerts]
+      summary: Check official alert feed availability
+      parameters:
+        - name: location
+          in: query
+          required: false
+          schema: { type: string }
+      responses:
+        "200":
+          description: Verified warnings, or explicit unavailable verification status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AlertStatus"
+  /chat:
+    post:
+      operationId: sendWeatherQuestion
+      tags: [assistant]
+      summary: Ask a weather-grounded question
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WeatherQuestion"
+      responses:
+        "200":
+          description: Assistant response with agent trace and sources
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeatherAnswer"
+        "502":
+          $ref: "#/components/responses/ProviderUnavailable"
+  /advisory/agriculture:
+    post:
+      operationId: getAgricultureAdvisory
+      tags: [assistant]
+      summary: Get a forecast-based crop advisory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AgricultureQuestion"
+      responses:
+        "200":
+          description: Weather-grounded advisory with clear limitations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgricultureAnswer"
+  /system/data-status:
+    get:
+      operationId: getDataStatus
+      tags: [system]
+      summary: Report provider availability and verification limits
+      responses:
+        "200":
+          description: Configured data sources and their current status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DataStatus"
 components:
+  parameters:
+    Latitude:
+      name: latitude
+      in: query
+      required: true
+      schema: { type: number, minimum: -90, maximum: 90 }
+    Longitude:
+      name: longitude
+      in: query
+      required: true
+      schema: { type: number, minimum: -180, maximum: 180 }
+  responses:
+    ProviderUnavailable:
+      description: A weather provider could not return valid data
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
   schemas:
     HealthStatus:
       type: object
@@ -33,4 +215,179 @@ components:
           type: string
       required:
         - status
+    ErrorResponse:
+      type: object
+      properties:
+        error: { type: string }
+      required: [error]
+    SourceInfo:
+      type: object
+      properties:
+        name: { type: string }
+        url: { type: string }
+        retrievedAt: { type: string, format: date-time }
+      required: [name, url, retrievedAt]
+    Location:
+      type: object
+      properties:
+        name: { type: string }
+        admin1: { type: ["string", "null"] }
+        country: { type: ["string", "null"] }
+        latitude: { type: number }
+        longitude: { type: number }
+        timezone: { type: ["string", "null"] }
+      required: [name, latitude, longitude]
+    CurrentWeather:
+      type: object
+      properties:
+        location: { type: string }
+        latitude: { type: number }
+        longitude: { type: number }
+        temperatureC: { type: number }
+        feelsLikeC: { type: number }
+        humidityPercent: { type: number }
+        windSpeedKmh: { type: number }
+        windDirectionDegrees: { type: number }
+        precipitationMm: { type: number }
+        weatherCode: { type: integer }
+        isDay: { type: boolean }
+        observedAt: { type: string }
+        source: { $ref: "#/components/schemas/SourceInfo" }
+      required: [location, latitude, longitude, temperatureC, feelsLikeC, humidityPercent, windSpeedKmh, windDirectionDegrees, precipitationMm, weatherCode, isDay, observedAt, source]
+    ForecastDay:
+      type: object
+      properties:
+        date: { type: string, format: date }
+        temperatureMaxC: { type: number }
+        temperatureMinC: { type: number }
+        precipitationProbabilityPercent: { type: number }
+        precipitationMm: { type: number }
+        windSpeedMaxKmh: { type: number }
+        weatherCode: { type: integer }
+        sunrise: { type: ["string", "null"] }
+        sunset: { type: ["string", "null"] }
+      required: [date, temperatureMaxC, temperatureMinC, precipitationProbabilityPercent, precipitationMm, windSpeedMaxKmh, weatherCode]
+    ForecastHour:
+      type: object
+      properties:
+        time: { type: string }
+        temperatureC: { type: number }
+        precipitationProbabilityPercent: { type: number }
+        precipitationMm: { type: number }
+        windSpeedKmh: { type: number }
+        weatherCode: { type: integer }
+      required: [time, temperatureC, precipitationProbabilityPercent, precipitationMm, windSpeedKmh, weatherCode]
+    WeatherForecast:
+      type: object
+      properties:
+        days:
+          type: array
+          items: { $ref: "#/components/schemas/ForecastDay" }
+        hours:
+          type: array
+          items: { $ref: "#/components/schemas/ForecastHour" }
+        source: { $ref: "#/components/schemas/SourceInfo" }
+      required: [days, hours, source]
+    ClimateDay:
+      type: object
+      properties:
+        date: { type: string, format: date }
+        temperatureMaxC: { type: ["number", "null"] }
+        temperatureMinC: { type: ["number", "null"] }
+        precipitationMm: { type: ["number", "null"] }
+      required: [date, temperatureMaxC, temperatureMinC, precipitationMm]
+    ClimateHistory:
+      type: object
+      properties:
+        days:
+          type: array
+          items: { $ref: "#/components/schemas/ClimateDay" }
+        source: { $ref: "#/components/schemas/SourceInfo" }
+      required: [days, source]
+    WeatherAlert:
+      type: object
+      properties:
+        id: { type: string }
+        category: { type: string }
+        officialSeverity: { type: string }
+        affectedArea: { type: string }
+        issuedAt: { type: string, format: date-time }
+        validUntil: { type: ["string", "null"], format: date-time }
+        authority: { type: string }
+        sourceUrl: { type: string }
+        instructions: { type: ["string", "null"] }
+      required: [id, category, officialSeverity, affectedArea, issuedAt, authority, sourceUrl]
+    AlertStatus:
+      type: object
+      properties:
+        verificationStatus: { type: string, enum: [verified, unavailable] }
+        message: { type: string }
+        alerts:
+          type: array
+          items: { $ref: "#/components/schemas/WeatherAlert" }
+        checkedAt: { type: string, format: date-time }
+        authority: { type: ["string", "null"] }
+      required: [verificationStatus, message, alerts, checkedAt]
+    WeatherQuestion:
+      type: object
+      properties:
+        message: { type: string, minLength: 1, maxLength: 2000 }
+        latitude: { type: number, minimum: -90, maximum: 90 }
+        longitude: { type: number, minimum: -180, maximum: 180 }
+        location: { type: string, minLength: 1, maxLength: 100 }
+        language: { type: string }
+      required: [message, latitude, longitude, location, language]
+    AgentStep:
+      type: object
+      properties:
+        agent: { type: string }
+        status: { type: string, enum: [complete, skipped, unavailable] }
+        detail: { type: string }
+      required: [agent, status, detail]
+    WeatherAnswer:
+      type: object
+      properties:
+        answer: { type: string }
+        agents:
+          type: array
+          items: { $ref: "#/components/schemas/AgentStep" }
+        sources:
+          type: array
+          items: { $ref: "#/components/schemas/SourceInfo" }
+        dataFreshness: { type: string }
+      required: [answer, agents, sources, dataFreshness]
+    AgricultureQuestion:
+      type: object
+      properties:
+        crop: { type: string, minLength: 1, maxLength: 80 }
+        latitude: { type: number, minimum: -90, maximum: 90 }
+        longitude: { type: number, minimum: -180, maximum: 180 }
+        location: { type: string, minLength: 1, maxLength: 100 }
+        language: { type: string }
+      required: [crop, latitude, longitude, location, language]
+    AgricultureAnswer:
+      type: object
+      properties:
+        advisory: { type: string }
+        conditions:
+          type: array
+          items: { $ref: "#/components/schemas/ForecastDay" }
+        disclaimer: { type: string }
+        source: { $ref: "#/components/schemas/SourceInfo" }
+      required: [advisory, conditions, disclaimer, source]
+    ProviderStatus:
+      type: object
+      properties:
+        name: { type: string }
+        status: { type: string, enum: [available, limited, unavailable] }
+        note: { type: string }
+      required: [name, status, note]
+    DataStatus:
+      type: object
+      properties:
+        checkedAt: { type: string, format: date-time }
+        providers:
+          type: array
+          items: { $ref: "#/components/schemas/ProviderStatus" }
+      required: [checkedAt, providers]
 
