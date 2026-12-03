@@ -1,0 +1,212 @@
+Act as a Senior Full-Stack Developer, AI Engineer, and Cybersecurity Analyst.
+
+I have already developed and published a project named **Weather Intelligence Hub (WeatherGPT)** using Replit AI.
+
+I want you to perform a COMPLETE TECHNICAL AUDIT of my existing project by inspecting the actual source code, folders, dependencies, configurations, APIs, and integrations.
+
+IMPORTANT:
+- Do not modify, delete, rewrite, or generate any code.
+- Do not change my existing application.
+- Only inspect and explain the existing implementation.
+- Do not assume a feature exists just because it appears in the UI.
+- Verify every feature from the actual source code.
+- If something is missing, clearly mention it.
+- Never display API keys, passwords, tokens, or other secrets. Only identify their purpose and storage method.
+
+Please explain the following sections in detail:
+
+### 1. Project Overview
+- What is WeatherGPT?
+- What problem does it solve?
+- What are its main objectives?
+- What makes this project special and different from a normal weather application?
+
+### 2. Complete Feature List
+Identify and explain every existing feature, including:
+- Weather Dashboard / Overview
+- Ask WeatherGPT (AI Chatbot)
+- Current Weather Conditions
+- 7-Day Weather Forecast
+- Hourly Forecast (if available)
+- Weather Map with World Map integration
+- Official Weather Alerts
+- Climate History
+- Crop Advisory
+- Location Search
+- User Settings
+- Responsive Mobile Design
+- Any additional features found in the code.
+
+For every feature, explain how it works and identify the relevant source files.
+
+### 3. Technology Stack
+Identify the exact technologies used:
+- React version
+- JavaScript or TypeScript
+- HTML and CSS
+- Tailwind CSS or other styling frameworks
+- Frontend architecture
+- Backend technology (Node.js, Express, Python, etc.)
+- Database and database type
+- APIs and third-party libraries
+- All important npm dependencies
+
+Explain the purpose of each technology.
+
+### 4. Exact Location Detection
+Explain how the application identifies the user's location.
+
+Check whether it uses:
+- Browser Geolocation API
+- GPS / device location
+- IP-based geolocation
+- Latitude and Longitude
+- Reverse Geocoding
+- Location search API
+- OpenStreetMap or other map services
+
+Explain:
+- How the exact location is obtained.
+- Whether the user must grant location permission.
+- How latitude and longitude are converted into a place name.
+- Whether location data is stored or shared.
+- What happens if location permission is denied.
+
+Clearly distinguish actual GPS/device location from IP-based approximate location.
+
+### 5. Weather Data and Accuracy
+Explain exactly why the application displays weather information.
+
+Identify:
+- Weather API provider (Open-Meteo, OpenWeatherMap, or another provider).
+- API endpoints used.
+- How current temperature is retrieved.
+- How humidity, wind speed, rainfall, and weather conditions are retrieved.
+- How the 7-day forecast is generated.
+- Whether the forecast comes directly from an external weather provider or is predicted by our own AI/ML model.
+- How the application handles missing or unavailable API data.
+- How frequently weather information is updated.
+- Whether data is cached.
+
+Explain what makes the displayed weather information reliable and what its limitations are.
+
+### 6. AI Agent Architecture
+Inspect whether this project actually implements one or more AI agents.
+
+Identify:
+- Number of AI agents.
+- Name and purpose of each agent.
+- Master Agent / Coordinator (if available).
+- Weather Assistant Agent.
+- Forecasting Agent.
+- Disaster Alert Agent.
+- Climate Analysis Agent.
+- Agricultural Advisory Agent.
+
+For each agent, explain:
+- Its responsibility.
+- Its input and output.
+- Which model or AI API it uses.
+- How agents communicate with each other.
+- Whether agents work independently or through a central coordinator.
+
+IMPORTANT: Do not assume all these agents exist. Report only the agents actually implemented in the code. If the project uses one AI chatbot instead of multiple agents, clearly explain that.
+
+### 7. Weather Forecasting and Prediction
+Explain the complete prediction workflow:
+- How current weather data is collected.
+- How future weather conditions are obtained.
+- How 7-day forecasts work.
+- Whether machine learning or deep learning is implemented.
+- Whether historical weather data is used.
+- Whether the system performs its own prediction or displays third-party forecast results.
+- Whether any forecasting algorithm is present.
+
+Identify the exact files and functions responsible for forecasting.
+
+### 8. World Weather Map
+Explain:
+- Which map library is used (Leaflet, Mapbox, Google Maps, OpenLayers, etc.).
+- Whether OpenStreetMap tiles are used.
+- How map coordinates are displayed.
+- How the user's location marker is placed.
+- Whether weather overlays, radar, satellite images, or warning boundaries are implemented.
+- Whether the map displays live weather information or only a base map.
+
+### 9. Security Systems
+Perform a security review of the existing application.
+
+Check for:
+- API key protection.
+- Environment variables and Secrets management.
+- Backend API security.
+- HTTPS usage.
+- Input validation.
+- SQL injection / NoSQL injection protection, if applicable.
+- Cross-Site Scripting (XSS) protection.
+- CORS configuration.
+- Authentication and authorization.
+- Rate limiting.
+- Error handling.
+- Sensitive information exposure.
+- User location privacy.
+- Secure handling of external API requests.
+
+For each security measure, explain whether it is implemented, partially implemented, or missing.
+
+Do not claim the application is fully secure without evidence.
+
+### 10. Complete Application Architecture
+Provide the complete architecture:
+
+User → React Frontend → Backend/API → Weather Data Provider → AI Agent → Response → Dashboard.
+
+Modify this flow according to the actual implementation.
+
+Include:
+- Frontend components.
+- Backend services.
+- API integrations.
+- AI agent workflow.
+- Database connections.
+- Weather data flow.
+- Location detection flow.
+
+Provide a clear architecture diagram using Mermaid.
+
+### 11. Source Code File Explanation
+Show the complete project folder structure.
+
+Identify the important files and explain:
+- What each file does.
+- Which files contain React components.
+- Which files handle API calls.
+- Which files handle location detection.
+- Which files handle maps.
+- Which files handle AI agents.
+- Which files handle forecasting.
+- Which files implement security.
+
+Provide the exact file paths and important function names.
+
+### 12. Final Technical Report
+Prepare a detailed report with these categories:
+
+1. Implemented Features
+2. Technologies Used
+3. AI Agent Architecture
+4. Location Detection Technology
+5. Weather API Integrations
+6. Forecasting Methods
+7. Map Integration
+8. Security Implementation
+9. Missing Features
+10. Technical Limitations
+11. Project Strengths
+12. Suggestions for Future Improvements
+
+For every finding, mention the source file or code evidence wherever possible.
+
+Finally, provide a simple explanation that I can use to present this project to my college faculty and SIH judges.
+
+Remember: Analyze my EXISTING application only. Do not make any code changes.

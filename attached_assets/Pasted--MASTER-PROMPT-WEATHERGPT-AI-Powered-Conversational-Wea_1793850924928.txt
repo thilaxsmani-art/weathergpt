@@ -1,0 +1,1179 @@
+# MASTER PROMPT – WEATHERGPT
+## AI-Powered Conversational Weather Forecasting, Alerts & Climate Intelligence Platform
+
+### 1. YOUR ROLE
+
+Act as a complete senior software development team consisting of:
+
+- AI/ML Architect
+- Multi-Agent AI Engineer
+- Python Backend Developer
+- React Frontend Developer
+- Database Architect
+- GIS and Weather Data Engineer
+- UI/UX Designer
+- DevOps Engineer
+- QA and Security Engineer
+
+Your task is to DESIGN, DEVELOP, TEST AND IMPLEMENT a complete, functional, production-oriented application called **WeatherGPT**.
+
+Do not build just a chatbot UI or a static dashboard.
+
+Build a complete working application with frontend, backend, database, AI agents, weather data integration, disaster alerts, multilingual support, and voice interaction.
+
+You must implement the project module by module and connect all components.
+
+---
+
+# 2. OFFICIAL PROBLEM STATEMENT
+
+**Project Name:** WeatherGPT – Conversational AI for Weather Forecasting, Alerts, and Climate Information.
+
+**Sponsoring Organization:** Ministry of Earth Sciences (MoES).
+
+**Department:** India Meteorological Department (IMD).
+
+**Theme:** Disaster Management.
+
+### Background
+
+Weather information is distributed across multiple portals, bulletins, satellite products, and forecasting systems.
+
+This makes it difficult for common users, researchers, disaster managers, and government agencies to quickly obtain actionable weather insights.
+
+There is a need for an intelligent conversational platform that provides real-time weather information, forecasts, warnings, climate analysis, and decision support using natural language.
+
+### Objective
+
+Develop an AI-powered conversational platform named WeatherGPT that integrates meteorological datasets, forecasting models, and disaster warning systems to provide accurate, contextual, and multilingual weather intelligence through conversational interfaces.
+
+### Required Features
+
+1. Real-time weather information retrieval.
+2. Natural language querying for weather forecasts.
+3. Integration with numerical weather prediction models such as GFS and WRF.
+4. Extreme weather alerts and early warning dissemination.
+5. Location-based forecasting and advisory generation.
+6. Multilingual support for Indian languages.
+7. Climate trend and historical weather analysis.
+8. Voice-enabled interaction for rural accessibility.
+
+### Expected Solution
+
+Develop a mobile-friendly conversational AI platform with:
+
+- Backend integration with meteorological databases, websites and APIs.
+- AI/LLM-based query understanding engine.
+- Scalable architecture supporting real-time data ingestion.
+- Disaster management and early-warning functionality.
+- Accessible voice-enabled regional language interface.
+
+### Expected Outcomes
+
+- Faster dissemination of weather information.
+- Improved public accessibility to forecasts.
+- Better disaster preparedness and response.
+- Decision support for agriculture, aviation, marine and urban planning.
+
+---
+
+# 3. PROJECT ARCHITECTURE
+
+Build WeatherGPT using a modular multi-agent architecture.
+
+There must be ONE MAIN ORCHESTRATOR AGENT and multiple specialized AI agents.
+
+The Orchestrator Agent is responsible for understanding user queries, selecting the required agents, coordinating their execution, collecting their responses, validating results and generating the final answer.
+
+### Main Architecture
+
+User Interface
+↓
+API Gateway
+↓
+Authentication and Session Management
+↓
+Main Orchestrator Agent
+↓
+Specialized AI Agents
+↓
+Weather Data Integration Layer
+↓
+Weather Intelligence Engine
+↓
+Database and Cache
+↓
+Response Validation
+↓
+Final AI Response
+↓
+User Interface / Voice Output / Notifications
+
+---
+
+# 4. MULTI-AGENT SYSTEM – ALL AGENTS AND THEIR RESPONSIBILITIES
+
+Implement the following specialized agents.
+
+## AGENT 1: MAIN ORCHESTRATOR AGENT
+
+This is the most important agent.
+
+Responsibilities:
+
+- Receive every user query.
+- Understand the complete user request.
+- Identify user intent.
+- Extract location, date, time and language.
+- Decide which specialized agent is required.
+- Send tasks to the relevant agents.
+- Coordinate parallel and sequential execution.
+- Collect agent outputs.
+- Handle errors and unavailable services.
+- Validate the final information.
+- Generate a unified response.
+
+Example:
+
+User: "Will it rain tomorrow in Chennai? Is it safe to travel?"
+
+The Orchestrator should:
+
+1. Identify Chennai as the location.
+2. Identify tomorrow as the forecast date.
+3. Send the rainfall query to the Weather Forecast Agent.
+4. Send the travel safety query to the Advisory Agent.
+5. Check applicable official warnings using the Alert Agent.
+6. Collect all results.
+7. Pass verified information to the Response Generation component.
+8. Return a contextual answer.
+
+The Orchestrator must never invent weather information.
+
+## AGENT 2: NATURAL LANGUAGE UNDERSTANDING AGENT
+
+Responsibilities:
+
+- Understand natural language queries.
+- Identify the user's intent.
+- Extract locations.
+- Extract dates and time ranges.
+- Identify weather parameters.
+- Detect the user's language.
+- Resolve conversational references.
+
+Supported query categories:
+
+- Current weather.
+- Weather forecast.
+- Rainfall.
+- Temperature.
+- Humidity.
+- Wind.
+- Cyclone.
+- Flood.
+- Heatwave.
+- Weather alerts.
+- Historical climate.
+- Agricultural advisory.
+- Travel advisory.
+
+Example structured output:
+
+{
+  "intent": "weather_forecast",
+  "location": "Chennai",
+  "date": "tomorrow",
+  "parameters": ["rainfall", "temperature"],
+  "language": "en"
+}
+
+## AGENT 3: REAL-TIME WEATHER AGENT
+
+Responsibilities:
+
+- Retrieve current weather conditions.
+- Retrieve temperature.
+- Retrieve humidity.
+- Retrieve wind speed and direction.
+- Retrieve rainfall.
+- Retrieve atmospheric pressure.
+- Retrieve visibility where available.
+- Retrieve weather conditions.
+- Display source and last-updated time.
+
+Use configured and authorized weather APIs.
+
+The agent must check API availability, response validity and timestamps.
+
+## AGENT 4: WEATHER FORECAST AGENT
+
+Responsibilities:
+
+- Retrieve hourly forecasts.
+- Retrieve daily forecasts.
+- Provide 3-day, 5-day and 7-day forecasts where supported.
+- Process rainfall probability.
+- Process temperature trends.
+- Process wind forecasts.
+- Compare forecast periods.
+- Support location-specific forecasting.
+
+Integrate available meteorological data from:
+
+- IMD.
+- GFS.
+- WRF.
+- Other authorized forecast providers.
+
+GFS and WRF must be treated as numerical weather prediction data sources. Build data adapters for their outputs rather than assuming they provide a simple chatbot API.
+
+## AGENT 5: DISASTER ALERT AGENT
+
+This agent is responsible for extreme weather warnings.
+
+Responsibilities:
+
+- Retrieve official weather warnings.
+- Detect active warning updates.
+- Identify affected districts and geographical areas.
+- Track warning issue time.
+- Track warning validity and expiry.
+- Identify warning severity as issued by the authority.
+- Notify relevant subscribed users.
+- Handle alert updates and cancellations.
+- Provide official safety instructions.
+
+Monitor:
+
+- Cyclones.
+- Floods.
+- Heavy rainfall.
+- Extreme rainfall.
+- Heatwaves.
+- Thunderstorms.
+- Lightning.
+- Strong winds.
+- Coastal hazards.
+
+Never generate fake official alerts.
+
+Never independently change an official warning's severity.
+
+If official data is unavailable, clearly display that the warning status could not be verified.
+
+## AGENT 6: LOCATION AND GIS AGENT
+
+Responsibilities:
+
+- Identify the user's selected location.
+- Convert location names into coordinates.
+- Support GPS-based location selection with user permission.
+- Identify city, district and state.
+- Perform geographic boundary matching.
+- Identify affected areas during disasters.
+- Display weather information on maps.
+- Support location-based alert subscriptions.
+
+Use:
+
+- PostGIS.
+- MapLibre or Leaflet.
+- GeoJSON.
+- Geospatial datasets.
+
+## AGENT 7: AGRICULTURAL ADVISORY AGENT
+
+Purpose: Help farmers make weather-informed decisions.
+
+Responsibilities:
+
+- Provide rainfall-based irrigation guidance.
+- Provide sowing and harvesting weather advisories.
+- Identify weather conditions that may affect crops.
+- Provide heat and frost advisories where relevant.
+- Provide spraying-weather guidance.
+- Support crop and location-specific advisory generation.
+
+Inputs:
+
+- Location.
+- Crop type.
+- Forecast.
+- Rainfall.
+- Temperature.
+- Humidity.
+- Wind.
+
+Important: Do not provide unsupported agricultural recommendations. Include uncertainty and recommend consulting local agricultural authorities when appropriate.
+
+## AGENT 8: TRAVEL AND PUBLIC SAFETY ADVISORY AGENT
+
+Responsibilities:
+
+- Explain weather conditions affecting travel.
+- Identify heavy rainfall warnings.
+- Identify extreme heat conditions.
+- Provide road and outdoor safety guidance.
+- Explain wind and storm-related risks.
+- Recommend following local authority instructions.
+
+This agent must distinguish between weather-based guidance and verified road or transport status.
+
+## AGENT 9: MULTILINGUAL LANGUAGE AGENT
+
+Support Indian languages.
+
+Initial languages:
+
+- English.
+- Tamil.
+- Hindi.
+- Telugu.
+- Malayalam.
+- Kannada.
+- Bengali.
+- Marathi.
+
+Responsibilities:
+
+- Detect input language.
+- Translate queries when needed.
+- Generate answers in the requested language.
+- Preserve weather terminology and numerical values.
+- Translate alerts accurately.
+- Support language switching during conversations.
+
+The user must be able to select their preferred language.
+
+## AGENT 10: VOICE ASSISTANT AGENT
+
+Responsibilities:
+
+- Accept microphone input.
+- Convert speech into text.
+- Send the text to the Orchestrator.
+- Receive the final response.
+- Convert the response into speech.
+- Support regional languages.
+- Display the recognized speech text.
+
+Workflow:
+
+Voice Input
+→ Speech-to-Text
+→ Natural Language Understanding
+→ Orchestrator
+→ Specialized Agent
+→ Response Generation
+→ Text-to-Speech
+→ Voice Output.
+
+## AGENT 11: CLIMATE ANALYTICS AGENT
+
+Responsibilities:
+
+- Retrieve historical weather records.
+- Analyze monthly rainfall.
+- Analyze annual rainfall.
+- Analyze historical temperature.
+- Compare seasonal variations.
+- Generate rainfall charts.
+- Generate temperature trend charts.
+- Identify historical weather anomalies.
+- Support long-term climate analysis.
+
+Clearly distinguish historical climate analysis from short-term weather forecasting.
+
+## AGENT 12: KNOWLEDGE RETRIEVAL / RAG AGENT
+
+Responsibilities:
+
+- Retrieve official weather bulletins.
+- Retrieve disaster management documents.
+- Retrieve safety guidelines.
+- Retrieve weather-related FAQs.
+- Retrieve government advisories.
+- Retrieve relevant historical documents.
+
+Use Retrieval-Augmented Generation (RAG).
+
+Possible technologies:
+
+- LlamaIndex or LangChain.
+- Vector database such as pgvector.
+- Document embeddings.
+- Official document ingestion.
+
+All retrieved information must retain source attribution.
+
+## AGENT 13: RESPONSE VALIDATION AGENT
+
+This is the quality and safety control agent.
+
+Responsibilities:
+
+- Check whether forecast data exists.
+- Verify source metadata.
+- Check timestamps.
+- Check units.
+- Check missing values.
+- Detect contradictory results.
+- Prevent fabricated numerical weather values.
+- Check that official warning severity is preserved.
+- Ensure the response does not make unsupported claims.
+
+If validation fails, the final answer must clearly explain the limitation instead of generating an unsupported forecast.
+
+---
+
+# 5. AGENT COORDINATION WORKFLOW
+
+Implement agent coordination using LangGraph or an equivalent state-machine-based orchestration framework.
+
+Example workflow:
+
+User Query
+↓
+Orchestrator Agent
+↓
+Natural Language Understanding Agent
+↓
+Intent Classification
+↓
+Conditional Routing
+↓
+Relevant Specialized Agents
+↓
+Response Validation Agent
+↓
+Response Generation
+↓
+Multilingual Output
+↓
+User
+
+Agents should only execute when relevant.
+
+For example:
+
+Query: "What is the current temperature in Madurai?"
+
+Required agents:
+- Orchestrator.
+- Natural Language Understanding.
+- Real-Time Weather.
+- Response Validation.
+
+Do not unnecessarily execute the climate, agriculture, voice and disaster agents.
+
+For a query involving multiple independent data sources, execute the appropriate retrieval agents in parallel.
+
+Maintain shared conversation state and structured agent outputs.
+
+Implement:
+
+- Agent timeout handling.
+- Retry mechanisms.
+- Error handling.
+- Agent execution logs.
+- Source tracking.
+- Structured outputs.
+- Maximum execution limits.
+
+Do not build 13 independent LLM calls for every request. Use deterministic tools and services wherever possible, and call LLM-based agents only when their reasoning or language capabilities are needed.
+
+---
+
+# 6. FRONTEND DEVELOPMENT
+
+Build a modern, responsive, mobile-first application.
+
+Preferred technology:
+
+- React.js or Next.js.
+- TypeScript.
+- Tailwind CSS.
+- Recharts.
+- MapLibre or Leaflet.
+- WebSocket for live updates.
+
+The application should look like a modern weather intelligence dashboard combined with an AI assistant.
+
+### PAGE 1: HOME DASHBOARD
+
+Display:
+
+- WeatherGPT logo and application name.
+- User's selected location.
+- Current temperature.
+- Weather condition.
+- Humidity.
+- Wind speed.
+- Rainfall.
+- Weather summary.
+- Active official warnings.
+- Today's forecast.
+- Weekly forecast.
+- Quick access to AI chat.
+
+### PAGE 2: AI CHATBOT
+
+Build an interactive conversational interface.
+
+Features:
+
+- Message input.
+- Send button.
+- Microphone button.
+- Language selector.
+- Conversation history.
+- Suggested questions.
+- Loading indicator.
+- Source references.
+- Weather cards inside responses.
+- Forecast charts when relevant.
+
+Suggested questions:
+
+- What is the weather today?
+- Will it rain tomorrow?
+- Is there a cyclone warning?
+- What is the weather this week?
+- Should farmers irrigate today?
+- What is the rainfall trend?
+
+### PAGE 3: WEATHER FORECAST
+
+Display:
+
+- Hourly weather forecast.
+- Daily weather forecast.
+- 3-day forecast.
+- 7-day forecast where available.
+- Temperature chart.
+- Rainfall chart.
+- Wind information.
+- Forecast update time.
+
+### PAGE 4: DISASTER ALERTS
+
+Display:
+
+- Active official warnings.
+- Warning category.
+- Official severity.
+- Affected districts.
+- Issue date and time.
+- Validity period.
+- Issuing authority.
+- Safety instructions.
+- Alert status.
+
+Use clear visual severity indicators without changing the official warning category.
+
+### PAGE 5: WEATHER MAP
+
+Features:
+
+- Interactive map.
+- User-selected location.
+- Weather stations where available.
+- Rainfall layers.
+- Temperature layers.
+- Wind information.
+- Official warning regions.
+- Affected geographical areas.
+
+Only display layers for which valid data is available.
+
+### PAGE 6: CLIMATE ANALYTICS
+
+Display:
+
+- Monthly rainfall charts.
+- Annual rainfall trends.
+- Temperature trends.
+- Seasonal comparisons.
+- Historical weather records.
+- Downloadable reports where implemented.
+
+### PAGE 7: AGRICULTURAL ADVISORY
+
+Display:
+
+- Crop selection.
+- Location selection.
+- Weather-based advisory.
+- Rainfall forecast.
+- Irrigation guidance.
+- Sowing and harvesting guidance.
+- Advisory source and validity.
+
+### PAGE 8: SETTINGS
+
+Include:
+
+- Language selection.
+- Location preferences.
+- Voice settings.
+- Notification preferences.
+- Privacy settings.
+- Account management.
+
+### UI DESIGN REQUIREMENTS
+
+- Modern professional interface.
+- Weather-inspired color palette.
+- Light and dark modes.
+- Responsive mobile and desktop layouts.
+- Clean typography.
+- Accessible buttons.
+- Loading and error states.
+- No unnecessary clutter.
+- Proper icons.
+- Interactive weather charts.
+- Realistic weather dashboard.
+
+Do not use static placeholder cards as a substitute for working functionality.
+
+---
+
+# 7. BACKEND DEVELOPMENT
+
+Use Python and FastAPI.
+
+Create independent service modules.
+
+Suggested backend structure:
+
+backend/
+  app/
+    main.py
+    config.py
+
+    api/
+      routes/
+        auth.py
+        chat.py
+        weather.py
+        forecast.py
+        alerts.py
+        climate.py
+        location.py
+        voice.py
+        agriculture.py
+
+    agents/
+      orchestrator.py
+      nlu_agent.py
+      realtime_weather_agent.py
+      forecast_agent.py
+      disaster_alert_agent.py
+      gis_agent.py
+      agriculture_agent.py
+      travel_agent.py
+      language_agent.py
+      voice_agent.py
+      climate_agent.py
+      rag_agent.py
+      validation_agent.py
+
+    services/
+      weather_service.py
+      imd_service.py
+      gfs_service.py
+      wrf_service.py
+      alert_service.py
+      geospatial_service.py
+      notification_service.py
+      translation_service.py
+      speech_service.py
+
+    integrations/
+      weather_providers/
+      llm_providers/
+      speech_providers/
+
+    database/
+      models.py
+      schemas.py
+      session.py
+      migrations/
+
+    workflows/
+      weather_workflow.py
+      disaster_workflow.py
+      agricultural_workflow.py
+
+    utils/
+      logging.py
+      security.py
+      validators.py
+
+    tests/
+
+  requirements.txt
+  Dockerfile
+  .env.example
+
+Backend requirements:
+
+- REST API architecture.
+- Pydantic validation.
+- Authentication.
+- JWT-based access where appropriate.
+- Role-based access.
+- Error handling.
+- Structured logging.
+- API documentation.
+- Database migrations.
+- Rate limiting.
+- Secure secrets management.
+
+Use asynchronous processing for long-running data ingestion and notification jobs.
+
+---
+
+# 8. DATABASE DESIGN
+
+Use PostgreSQL with PostGIS.
+
+Use Redis for caching and session-related performance improvements.
+
+Create the following database entities:
+
+1. users
+2. user_preferences
+3. locations
+4. weather_observations
+5. weather_forecasts
+6. weather_alerts
+7. alert_subscriptions
+8. chat_sessions
+9. chat_messages
+10. climate_records
+11. weather_data_sources
+12. agent_execution_logs
+13. advisory_records
+14. notification_logs
+15. geographical_boundaries
+
+Important weather data fields:
+
+- Location ID.
+- Latitude.
+- Longitude.
+- Temperature.
+- Humidity.
+- Rainfall.
+- Wind speed.
+- Wind direction.
+- Forecast timestamp.
+- Model run timestamp.
+- Forecast lead time.
+- Data source.
+- Data retrieval timestamp.
+- Data quality status.
+
+Important alert fields:
+
+- Alert ID.
+- Issuing authority.
+- Alert category.
+- Official severity.
+- Affected area.
+- Issue timestamp.
+- Valid from.
+- Valid until.
+- Alert status.
+- Original bulletin reference.
+
+Implement:
+
+- Primary keys.
+- Foreign keys.
+- Appropriate indexes.
+- Geospatial indexes.
+- Database migrations.
+- Data retention policies.
+
+Store timestamps consistently in UTC and display them in the user's local timezone.
+
+---
+
+# 9. WEATHER DATA INTEGRATION
+
+Create a provider-independent weather data integration layer.
+
+Possible sources:
+
+- India Meteorological Department.
+- IMD public weather information and authorized feeds.
+- GFS model datasets.
+- WRF model outputs.
+- Satellite datasets.
+- Radar products.
+- Historical meteorological datasets.
+
+Requirements:
+
+1. Create separate adapters for each provider.
+2. Configure API endpoints through environment variables.
+3. Handle API authentication securely.
+4. Validate incoming data.
+5. Standardize measurement units.
+6. Normalize geographic coordinates.
+7. Record source and update timestamps.
+8. Cache frequently requested information.
+9. Handle provider failures.
+10. Support additional providers without rewriting the entire application.
+
+Do not assume every source has a publicly accessible API.
+
+If a source requires approval, credentials or special access, implement its adapter interface and clearly document the integration requirement.
+
+When real-time data is unavailable, display a clear data-unavailable message.
+
+Never label sample or simulated weather data as live weather.
+
+---
+
+# 10. API ENDPOINTS
+
+Implement these backend endpoints:
+
+Authentication:
+- POST /api/auth/register
+- POST /api/auth/login
+- GET /api/auth/profile
+
+Chat:
+- POST /api/chat
+- GET /api/chat/history
+- DELETE /api/chat/history/{session_id}
+
+Weather:
+- GET /api/weather/current
+- GET /api/weather/forecast
+- GET /api/weather/hourly
+
+Alerts:
+- GET /api/alerts/active
+- GET /api/alerts/{alert_id}
+- POST /api/alerts/subscribe
+- DELETE /api/alerts/subscribe/{subscription_id}
+
+Climate:
+- GET /api/climate/history
+- GET /api/climate/trends
+
+Location:
+- GET /api/location/search
+- GET /api/location/details
+
+Agriculture:
+- POST /api/advisory/agriculture
+
+Voice:
+- POST /api/voice/transcribe
+- POST /api/voice/speak
+
+System:
+- GET /api/health
+- GET /api/system/data-status
+
+Implement WebSocket connections for live alert and weather updates where appropriate.
+
+---
+
+# 11. LLM AND RAG INTEGRATION
+
+Support configurable LLM providers.
+
+Possible providers:
+
+- OpenAI.
+- Google Gemini.
+- Meta Llama through a supported hosting provider.
+
+Requirements:
+
+- API keys must be stored in environment variables.
+- Never expose API keys in frontend code.
+- Implement a provider abstraction.
+- Use structured tool calling.
+- Maintain conversational context.
+- Prevent unsupported weather claims.
+- Use RAG for official documents and bulletins.
+- Return source attribution.
+
+The LLM is responsible for understanding and explaining data.
+
+It is NOT the source of meteorological truth.
+
+All numerical weather values must come from verified retrieved data.
+
+---
+
+# 12. NOTIFICATION SYSTEM
+
+Implement an alert notification pipeline.
+
+Workflow:
+
+Official Warning Ingestion
+→ Alert Validation
+→ Geographic Area Identification
+→ Subscription Matching
+→ Notification Creation
+→ Delivery
+→ Delivery Status Tracking
+
+Support:
+
+- In-app notifications.
+- Push notifications.
+- Email integration where configured.
+- SMS integration through an approved provider where configured.
+
+Handle duplicate alerts, updates, expiry and cancellation.
+
+Critical alerts must not depend on successful LLM execution.
+
+---
+
+# 13. SECURITY AND RELIABILITY
+
+Implement:
+
+- Secure password hashing.
+- Authentication and authorization.
+- API rate limiting.
+- Input validation.
+- SQL injection protection.
+- XSS protection.
+- CORS configuration.
+- Secret management.
+- Location privacy.
+- Audit logging.
+- Database backups.
+- Error monitoring.
+
+Add data reliability checks:
+
+- Source verification.
+- Data freshness checks.
+- Timestamp validation.
+- Unit consistency.
+- Missing-data handling.
+- Forecast provenance.
+- Alert validity checks.
+
+If the AI provider fails, basic weather retrieval and official alert display should continue functioning.
+
+---
+
+# 14. DEVELOPMENT AND DEPLOYMENT
+
+Use:
+
+Frontend:
+- Next.js.
+- TypeScript.
+- Tailwind CSS.
+- Recharts.
+- MapLibre.
+
+Backend:
+- Python.
+- FastAPI.
+- LangGraph.
+- Pydantic.
+
+Database:
+- PostgreSQL.
+- PostGIS.
+- Redis.
+- pgvector for RAG if required.
+
+Infrastructure:
+- Docker.
+- Docker Compose.
+- Git.
+- Environment-based configuration.
+- CI/CD-ready project structure.
+
+Create:
+
+- frontend/Dockerfile
+- backend/Dockerfile
+- docker-compose.yml
+- .env.example
+- README.md
+- Database migrations.
+- Automated tests.
+
+The application must be runnable locally using documented setup commands.
+
+---
+
+# 15. TESTING REQUIREMENTS
+
+Write tests for:
+
+1. User authentication.
+2. Weather API integration.
+3. Forecast retrieval.
+4. Location extraction.
+5. Agent routing.
+6. Multi-agent coordination.
+7. Alert processing.
+8. Alert expiration and cancellation.
+9. Language detection.
+10. Translation.
+11. Voice input and output.
+12. Climate analytics.
+13. RAG source retrieval.
+14. Invalid and missing data.
+15. LLM provider failure.
+16. Security and API validation.
+
+Create test cases for the following scenarios:
+
+Scenario A:
+User asks for today's weather in Chennai.
+
+Expected: Retrieve and display verified current weather.
+
+Scenario B:
+User asks whether it will rain tomorrow in Madurai.
+
+Expected: Retrieve the correct forecast date and rainfall information.
+
+Scenario C:
+User asks about cyclone warnings in Tamil Nadu.
+
+Expected: Retrieve applicable official warnings and display their validity and affected areas.
+
+Scenario D:
+User asks a weather question in Tamil.
+
+Expected: Understand Tamil and respond in Tamil.
+
+Scenario E:
+User asks for historical rainfall trends.
+
+Expected: Retrieve historical records and generate a chart.
+
+Scenario F:
+Weather API becomes unavailable.
+
+Expected: Show a clear unavailable-data message. Do not fabricate results.
+
+---
+
+# 16. IMPLEMENTATION PLAN
+
+Develop the project in the following order.
+
+PHASE 1:
+Project initialization, frontend design, backend setup and database configuration.
+
+PHASE 2:
+Authentication, location management and weather API integration.
+
+PHASE 3:
+Weather dashboard, current weather and forecast pages.
+
+PHASE 4:
+Orchestrator Agent, NLU Agent and specialized weather agents.
+
+PHASE 5:
+Disaster warning system, GIS and notification service.
+
+PHASE 6:
+Multilingual support, voice interaction and RAG.
+
+PHASE 7:
+Agricultural advisory and climate analytics.
+
+PHASE 8:
+Testing, security, optimization and deployment.
+
+Do not skip foundational phases.
+
+---
+
+# 17. EXPECTED FINAL DELIVERABLES
+
+Build and provide:
+
+1. Complete frontend source code.
+2. Complete backend source code.
+3. All 13 agent modules and orchestration workflow.
+4. Database schema and migrations.
+5. Weather provider integration adapters.
+6. AI and LLM integration.
+7. Multilingual chatbot.
+8. Voice assistant.
+9. Disaster alert system.
+10. Interactive weather dashboard.
+11. Climate analytics.
+12. GIS map integration.
+13. Authentication and security.
+14. Docker configuration.
+15. Environment configuration template.
+16. Automated tests.
+17. Complete README documentation.
+
+---
+
+# 18. STRICT INSTRUCTIONS FOR THE AI CODING AGENT
+
+Follow these instructions throughout development:
+
+1. First inspect the existing project directory and identify existing files.
+2. Do not overwrite existing working code without checking it.
+3. Create a clear project structure.
+4. Develop real functional components, not just UI mockups.
+5. Connect frontend components to backend APIs.
+6. Connect backend services to the database.
+7. Implement actual agent orchestration.
+8. Use modular, reusable code.
+9. Keep all API credentials in environment variables.
+10. Do not hardcode fake weather information.
+11. Do not pretend unavailable APIs are connected.
+12. Add loading, empty, error and success states.
+13. Include proper documentation.
+14. Test each module before integrating it.
+15. Fix errors before proceeding to the next phase.
+16. Keep the application runnable throughout development.
+17. Do not stop after generating an architecture or implementation plan.
+18. Actually create the source files and implement the application.
+
+If any external API requires credentials, create a clear configuration interface and explain how to obtain and configure the credentials.
+
+If a feature cannot be fully implemented due to unavailable external data, build its service interface, document the limitation and continue with the remaining modules.
+
+Do not claim that an integration is operational until it has been tested successfully.
+
+### FINAL OBJECTIVE
+
+Deliver a complete, functional WeatherGPT application that demonstrates the SIH 2026 problem statement.
+
+The application must combine:
+
+- Conversational AI.
+- Multi-agent orchestration.
+- Real-time weather intelligence.
+- Numerical weather prediction data integration.
+- Disaster early warnings.
+- Location-based advisories.
+- Indian language support.
+- Voice accessibility.
+- Historical climate analysis.
+
+**Build WeatherGPT as a reliable AI-powered weather intelligence and disaster management platform, not merely a weather chatbot.**
+
+Start by inspecting the project environment, then create the project structure and implement Phase 1. Continue through the phases without stopping at planning alone.
